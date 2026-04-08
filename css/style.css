@@ -1,0 +1,181 @@
+*, *::before, *::after {
+    transition-property: background-color, border-color, color, fill, stroke, transform;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+}
+
+/* Hide default cursor on desktop */
+@media (pointer: fine) {
+    body {
+        cursor: none;
+    }
+}
+
+body {
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* Dark Mode Overrides */
+.dark body {
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.dark .glass {
+    background: rgba(15, 23, 42, 0.8);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.text-gradient {
+    background: linear-gradient(to right, #10b981, #34d399);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-shape {
+    position: absolute;
+    top: -10%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, rgba(15, 23, 42, 0) 70%);
+    z-index: -1;
+}
+
+@keyframes pulse-emerald {
+    0% { transform: scale(1); text-shadow: 0 0 0px rgba(16, 185, 129, 0); }
+    50% { transform: scale(1.05); text-shadow: 0 0 20px rgba(16, 185, 129, 0.5); }
+    100% { transform: scale(1); text-shadow: 0 0 0px rgba(16, 185, 129, 0); }
+}
+
+.animate-pulse-emerald {
+    animation: pulse-emerald 3s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+    animation: spin-slow 8s linear infinite;
+}
+
+/* Theme Toggle Button Styling */
+#theme-toggle {
+    transition: all 0.3s ease;
+}
+
+#theme-toggle:hover {
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+}
+
+/* Custom Cursor Styles */
+#cursor-dot, #cursor-outline {
+    pointer-events: none;
+    user-select: none;
+}
+
+#cursor-outline {
+    transition: width 0.3s, height 0.3s, background-color 0.3s, opacity 0.3s, border-color 0.3s;
+}
+
+/* Magnetic Button Reset Transition */
+.btn-magnetic {
+    transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Parallax Shape smoothing */
+.parallax-shape {
+    transition: transform 0.1s ease-out;
+    will-change: transform;
+}
+
+/* Text Reveal Animation */
+.reveal-mask {
+    overflow: hidden;
+    display: inline-block;
+    width: 100%;
+}
+
+.reveal-text {
+    display: block;
+    transform: translateY(105%);
+    transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+    will-change: transform;
+}
+
+.reveal-text.active {
+    transform: translateY(0);
+}
+
+/* Glassmorphism Refinement */
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .glass-card {
+    background: rgba(15, 23, 42, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(16, 185, 129, 0.3);
+    transform: translateY(-10px);
+}
+
+/* Neumorphism (Soft UI) */
+.neumorphic {
+    background: transparent;
+    box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.1), 
+                -4px -4px 10px rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    transition: all 0.2s ease;
+}
+
+.dark .neumorphic {
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3), 
+                -2px -2px 8px rgba(255, 255, 255, 0.01);
+}
+
+.neumorphic:active {
+    box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.2), 
+                inset -2px -2px 6px rgba(255, 255, 255, 0.01);
+    transform: scale(0.96);
+}
+
+/* Page Loader SVG Drawing */
+.loader-path {
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    animation: draw 2s ease-in-out forwards;
+}
+
+.loader-path.delay-1 {
+    animation-delay: 0.3s;
+}
+
+@keyframes draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
