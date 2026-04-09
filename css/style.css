@@ -3,7 +3,9 @@
 /* =========================================
    1. Base Styles & Variables
    ========================================= */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     transition-property: background-color, border-color, color, fill, stroke, transform;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     transition-duration: 300ms;
@@ -25,7 +27,8 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #34d399; /* Brighter Emerald */
+    background: #34d399;
+    /* Brighter Emerald */
     box-shadow: 0 0 15px rgba(52, 211, 153, 0.4);
 }
 
@@ -56,7 +59,12 @@ body {
     color: #f8fafc;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     font-family: 'Poppins', sans-serif !important;
 }
 
@@ -101,20 +109,20 @@ h1, h2, h3, h4, h5, h6 {
 
 .neumorphic {
     background: transparent;
-    box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.3), 
-                -4px -4px 12px rgba(255, 255, 255, 0.03);
+    box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.3),
+        -4px -4px 12px rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.02);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .dark .neumorphic {
-    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.4), 
-                -5px -5px 15px rgba(255, 255, 255, 0.02);
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.4),
+        -5px -5px 15px rgba(255, 255, 255, 0.02);
 }
 
 .neumorphic:active {
-    box-shadow: inset 6px 6px 12px rgba(0, 0, 0, 0.4), 
-                inset -3px -3px 10px rgba(255, 255, 255, 0.01);
+    box-shadow: inset 6px 6px 12px rgba(0, 0, 0, 0.4),
+        inset -3px -3px 10px rgba(255, 255, 255, 0.01);
     transform: scale(0.96);
 }
 
@@ -137,9 +145,20 @@ h1, h2, h3, h4, h5, h6 {
    3. Animations & Transitions
    ========================================= */
 @keyframes pulse-emerald {
-    0% { transform: scale(1); text-shadow: 0 0 0px rgba(16, 185, 129, 0); }
-    50% { transform: scale(1.05); text-shadow: 0 0 20px rgba(16, 185, 129, 0.5); }
-    100% { transform: scale(1); text-shadow: 0 0 0px rgba(16, 185, 129, 0); }
+    0% {
+        transform: scale(1);
+        text-shadow: 0 0 0px rgba(16, 185, 129, 0);
+    }
+
+    50% {
+        transform: scale(1.05);
+        text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+    }
+
+    100% {
+        transform: scale(1);
+        text-shadow: 0 0 0px rgba(16, 185, 129, 0);
+    }
 }
 
 .animate-pulse-emerald {
@@ -147,8 +166,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @keyframes spin-slow {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .animate-spin-slow {
@@ -181,7 +205,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @keyframes draw {
-    to { stroke-dashoffset: 0; }
+    to {
+        stroke-dashoffset: 0;
+    }
 }
 
 /* --- 60fps Shimmer (Hardware Accelerated) --- */
@@ -190,12 +216,10 @@ h1, h2, h3, h4, h5, h6 {
     position: absolute;
     inset: 0;
     transform: translateX(-100%);
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.05),
-        transparent
-    );
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.05),
+            transparent);
     animation: shimmer 2s infinite;
 }
 
@@ -206,7 +230,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @keyframes ping-amber {
-    75%, 100% {
+
+    75%,
+    100% {
         transform: scale(2);
         opacity: 0;
     }
@@ -231,10 +257,10 @@ h1, h2, h3, h4, h5, h6 {
     transition: all 0.3s ease;
 }
 
-.form-group input:focus ~ label,
-.form-group input:not(:placeholder-shown) ~ label,
-.form-group textarea:focus ~ label,
-.form-group textarea:not(:placeholder-shown) ~ label {
+.form-group input:focus~label,
+.form-group input:not(:placeholder-shown)~label,
+.form-group textarea:focus~label,
+.form-group textarea:not(:placeholder-shown)~label {
     top: -1.5rem;
     left: 0;
     font-size: 0.875rem;

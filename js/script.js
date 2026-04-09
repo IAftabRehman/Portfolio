@@ -2,6 +2,12 @@
  * Consolidated Portfolio Script
  * Merged from individual modules into a single monolithic file.
  */
+
+const serviceID = window.env.service_i8rseu3;
+const templateID = window.env.template_2e25kq2;
+const publicKey = window.env.YjBNMmBXTTACHPNhpU;
+
+
 const isAvailable = true;
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -10,7 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
         const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
         const themeToggleBtn = document.getElementById('theme-toggle');
-
         const updateIcons = () => {
             const isDark = document.documentElement.classList.contains('dark');
             if (isDark) {
@@ -82,10 +87,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // === 3. Bento Grid & Skeletons ===
     const initBentoInteractions = () => {
         const skeletons = document.querySelectorAll('.skeleton-card');
-        
+
         // Render project cards first
         renderProjectCards();
-        
+
         const contentCards = document.querySelectorAll('.content-card');
 
         if (skeletons.length > 0) {
@@ -540,10 +545,10 @@ document.addEventListener('DOMContentLoaded', () => {
         projectCards.forEach(card => {
             card.addEventListener('mouseenter', () => {
                 const projectTechs = card.dataset.tech.split(',').map(t => t.trim().toLowerCase());
-                
+
                 skillBadges.forEach(badge => {
                     const badgeTechs = badge.dataset.tech.split(',').map(t => t.trim().toLowerCase());
-                    
+
                     // Check if any tech in badge matches project techs
                     const isMatch = badgeTechs.some(bt => projectTechs.includes(bt));
 
@@ -601,7 +606,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!contactForm || typeof emailjs === 'undefined') return;
 
         // Initialize EmailJS with Public Key Aftab1
-        emailjs.init("YjBNMmBXTTACHPNhpU");
+        emailjs.init("publicID");
 
         const showNotification = (message, isError = false) => {
             const notification = document.getElementById('copy-notification');
@@ -652,7 +657,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btnSpinner.classList.remove('hidden');
 
             // Send via EmailJS (Vanilla JS Form Send) Aftab1
-            emailjs.sendForm('service_i8rseu3', 'template_2e25kq2', contactForm)
+            emailjs.sendForm('serviceID', 'templateID', contactForm)
                 .then(() => {
                     showNotification("Message Sent Successfully!");
                     contactForm.reset();
@@ -675,10 +680,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const initUtils = () => {
         const downloadBtn = document.getElementById('download-cv');
-        
+
         downloadBtn?.addEventListener('click', (e) => {
             e.preventDefault();
-            
+
             const text = downloadBtn.querySelector('.btn-text');
             const icon = downloadBtn.querySelector('.btn-icon');
             const loader = downloadBtn.querySelector('.loader-icon');
@@ -713,7 +718,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 loader.classList.add('hidden');
                 success.classList.remove('hidden');
                 text.textContent = "Resume Downloaded!";
-                
+
                 // 5. Tracking
                 downloadCount++;
                 console.log(`[Analytics] Resume Downloaded - Total: ${downloadCount}`);
@@ -842,7 +847,7 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 const navEntry = performance.getEntriesByType('navigation')[0];
                 const loadTime = (navEntry.loadEventEnd / 1000).toFixed(2);
-                
+
                 // 1. Update Badge
                 if (loadTimeDisplay) loadTimeDisplay.textContent = `${loadTime}s`;
 
@@ -854,7 +859,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // 3. Resource Audit
                 const resources = performance.getEntriesByType('resource');
                 const heavyResources = resources.filter(r => r.transferSize > 500000); // > 500KB
-                
+
                 if (heavyResources.length > 0) {
                     console.groupCollapsed("%c⚠️ Performance Audit: Heavy Resources Detected", "color: #f59e0b; font-weight: bold;");
                     heavyResources.forEach(r => {
