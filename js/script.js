@@ -3,9 +3,7 @@
  * Merged from individual modules into a single monolithic file.
  */
 
-const serviceID = window.env.service_i8rseu3;
-const templateID = window.env.template_2e25kq2;
-const publicKey = window.env.YjBNMmBXTTACHPNhpU;
+
 
 
 const isAvailable = true;
@@ -680,6 +678,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const initUtils = () => {
         const downloadBtn = document.getElementById('download-cv');
+        const backToTopBtn = document.getElementById('back-to-top');
 
         downloadBtn?.addEventListener('click', (e) => {
             e.preventDefault();
