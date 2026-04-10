@@ -604,7 +604,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!contactForm || typeof emailjs === 'undefined') return;
 
         // Initialize EmailJS with Public Key Aftab1
-        emailjs.init("publicID");
+        emailjs.init("YjBNMmBXTTACHPNhpU");
 
         const showNotification = (message, isError = false) => {
             const notification = document.getElementById('copy-notification');
@@ -655,7 +655,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btnSpinner.classList.remove('hidden');
 
             // Send via EmailJS (Vanilla JS Form Send) Aftab1
-            emailjs.sendForm('serviceID', 'templateID', contactForm)
+            emailjs.sendForm('service_i8rseu3', 'template_2e25kq2', contactForm)
                 .then(() => {
                     showNotification("Message Sent Successfully!");
                     contactForm.reset();
@@ -697,8 +697,8 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 // 2. Trigger Download
                 const link = document.createElement('a');
-                link.href = 'assets/Aftab_Ur_Rehman_Resume.pdf';
-                link.download = 'Aftab_Ur_Rehman_Resume.pdf';
+                link.href = 'assets/Aftab Ur Rehman (Resume).pdf';
+                link.download = 'Aftab Ur Rehman (Resume).pdf';
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
