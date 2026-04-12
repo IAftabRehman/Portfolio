@@ -93,11 +93,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (skeletons.length > 0) {
             setTimeout(() => {
-                skeletons.forEach(s => s.classList.add('opacity-0', 'pointer-events-none'));
+                skeletons.forEach(s => s.classList.add('hidden', 'pointer-events-none'));
                 contentCards.forEach(c => {
                     c.classList.remove('hidden');
                     c.classList.add('animate__animated', 'animate__fadeIn');
                 });
+                // Refresh AOS to calculate new top positions
+                if (typeof AOS !== 'undefined') AOS.refresh();
                 // Re-initialize dynamic card listeners after render
                 initVideoMockups();
                 initTechGlow();
@@ -339,85 +341,91 @@ document.addEventListener('DOMContentLoaded', () => {
             id: 'task-manager',
             title: 'Task Management System',
             category: 'Firebase',
-            description: 'High-performance orchestration for teams with real-time sync and 30% optimized load times.',
-            tech: ['flutter', 'firebase', 'provider'],
+            description: 'Advanced task orchestration with real-time Firebase sync and offline-first Hive architecture.',
+            tech: ['flutter', 'firebase', 'hive'],
+            github: 'https://github.com/IAftabRehman/Task-Management-System',
             isMain: true,
             icon: 'fa-tasks',
             video: 'https://assets.mixkit.co/videos/preview/mixkit-mobile-app-interface-3115-large.mp4',
             details: {
-                problem: 'Teams struggle with cross-platform synchronization and offline task persistence, leading to fragmented workflows.',
-                solution: 'Built a multi-tenant Flutter architecture with a local-first Hive DB and Firebase real-time sync.',
-                features: ['Reduced load times by 30%', 'Real-time multi-user collaboration', 'Offline-first architecture']
+                problem: 'Teams need a reliable way to manage tasks across devices with zero-latency synchronization.',
+                solution: 'Implemented a localized Hive database for instant response time combined with Firebase background sync.',
+                features: ['Real-time multi-device sync', 'Offline data persistence', 'Interactive state management']
             }
         },
         {
             id: 'covid-tracker',
             title: 'Covid-19 Global Tracker',
             category: 'Live API',
-            description: 'Precision in data visualization with interactive heatmaps and global trend analysis.',
-            tech: ['api'],
+            description: 'Real-time pandemic analytics using REST APIs with global trend visualization and heatmaps.',
+            tech: ['flutter', 'rest-api', 'charts'],
+            github: 'https://github.com/IAftabRehman/Covid19-Tracker-App',
             isMain: false,
             icon: 'fa-chart-line',
             details: {
-                problem: 'Lack of centralized, real-time data visualization during the pandemic.',
-                solution: 'Leveraged RESTful APIs and advanced data visualization techniques in Flutter.',
-                features: ['Real-time fetching from WHO APIs', 'Interactive timeline charts', 'Optimized data caching']
+                problem: 'Accessing complex, real-time pandemic data in an intuitive mobile interface.',
+                solution: 'Developed an API-driven dashboard with dynamic charting and global statistics filtering.',
+                features: ['Live data from global health APIs', 'Interactive geographical charts', 'Optimized data caching']
             }
         },
         {
-            id: 'elite-store',
-            title: 'Elite Store UI',
-            category: 'UI/UX Mastery',
-            description: 'Glassmorphic product layouts with high-fidelity transitions and premium tactile feel.',
-            tech: ['flutter', 'provider'],
+            id: 'laptop-predictor',
+            title: 'Laptop Price Predictor',
+            category: 'AI / Data Science',
+            description: 'Machine learning integration with a Python/Flask backend and an intuitive Flutter interface.',
+            tech: ['python', 'flask', 'flutter'],
+            github: 'https://github.com/IAftabRehman/Laptop-Price-Predictor-Flutter-Python',
             isMain: false,
-            icon: 'fa-shopping-bag',
+            icon: 'fa-microchip',
             details: {
-                problem: 'Standard mobile e-commerce experiences often feel static and lack a premium feel.',
-                solution: 'Developed a high-fidelity Flutter UI kit focusing on glassmorphic depth.',
-                features: ['Custom glassmorphic widgets', 'Physics-based scroll interactions', '60FPS transitions']
+                problem: 'Predicting used laptop prices accurately based on hardware specifications.',
+                solution: 'Trained a Random Forest Regressor and exposed it via a Flask API to a Flutter mobile app.',
+                features: ['Python-driven ML backend', 'Real-time price estimation', 'Advanced feature selection']
             }
         },
         {
-            id: 'crypto-pro',
-            title: 'Crypto Pro Dashboard',
-            category: 'Live API',
-            description: 'Real-time market analytics and price alerts integration using WebSockets.',
-            tech: ['rest-api', 'provider'],
+            id: 'news-authenticator',
+            title: 'News Accuracy Checker',
+            category: 'Django Web',
+            description: 'Authenticity verification system that cross-references news sources using Django and NLP.',
+            tech: ['django', 'python', 'scraping'],
+            github: 'https://github.com/IAftabRehman/News-Accuracy-Checker',
             isMain: false,
-            icon: 'fa-bitcoin-sign',
+            icon: 'fa-search-check',
             details: {
-                problem: 'Crypto traders need instant, reliable access to volatile market data.',
-                solution: 'Built a streamlined dashboard integrating Binance APIs and WebSockets.',
-                features: ['WebSocket data integration', 'Custom price alert system', 'Optimized state management']
+                problem: 'The spread of misinformation on social media and news aggregator platforms.',
+                solution: 'Built a Django system that verifies news authenticity by cross-referencing trusted sources.',
+                features: ['News source cross-referencing', 'Accuracy percentage calculation', 'Trusted source database']
             }
         },
         {
-            id: 'barcode-scanner',
+            id: 'barcode-generator',
             title: 'Bar Code & QR Scanner',
             category: 'Hardware Sync',
-            description: 'Native camera integration for instant decoding across 10+ formats.',
-            tech: ['flutter'],
+            description: 'Native hardware integration for high-speed scanning and custom code generation.',
+            tech: ['flutter', 'hardware'],
+            github: 'https://github.com/IAftabRehman/Bar-Code-Generator',
             isMain: false,
             icon: 'fa-barcode',
             details: {
-                problem: 'Standard scanner apps often struggle with low-light decoding.',
-                solution: 'Integrated Google ML Kit with custom native camera controller optimization.',
-                features: ['10+ format support', 'Near-zero latency feed', 'Batch processing mode']
+                problem: 'Generic scanners often lack high-speed batch processing and custom generator tools.',
+                solution: 'Utilized Google ML Kit for near-instant decoding with custom generation logic.',
+                features: ['10+ format support', 'Fast batch generation', 'Direct image export']
             }
         },
         {
-            id: 'notes-keeper',
-            title: 'Notes Keeper App',
-            category: 'Provider',
-            description: 'Local storage app using Provider and SharedPreference for data persistence.',
-            tech: ['provider'],
+            id: 'book-explorer',
+            title: 'OpenLibrary Explorer',
+            category: 'Open API',
+            description: 'Educational tool for exploring the Open Library API with full Firebase integration.',
+            tech: ['flutter', 'firebase', 'provider'],
+            github: 'https://github.com/IAftabRehman/OpenLibrary-Book-Explorer-API-Flutter',
             isMain: false,
-            icon: 'fa-sticky-note',
+            icon: 'fa-book-open',
             details: {
-                problem: 'Users need a simple, fast way to manage local data without server dependency.',
-                solution: 'Built a local storage app with clean Provider state management.',
-                features: ['Clean Code Architecture', 'Performance Optimized', 'User-Centric UI']
+                problem: 'Difficulty in navigating vast digital libraries via mobile interfaces.',
+                solution: 'Integrated the Open Library API with a clean search-and-save Firebase architecture.',
+                features: ['Advanced title search', 'Author-based filtering', 'Personal book favorites']
             }
         }
     ];
@@ -508,6 +516,16 @@ document.addEventListener('DOMContentLoaded', () => {
                             `).join('')}
                         </ul>
                     </div>
+                </div>
+
+                <!-- GitHub View Code Integration -->
+                <div class="mt-8 pt-6 border-t border-emerald-500/10">
+                    <a href="${project.github}" target="_blank"
+                        class="btn-magnetic w-full py-4 bg-emerald-500 text-white rounded-2xl flex items-center justify-center space-x-3 transition-all transform hover:scale-[1.02] shadow-lg shadow-emerald-500/20 group/github">
+                        <i class="fab fa-github text-xl"></i>
+                        <span class="font-bold">View Source Code on GitHub</span>
+                        <i class="fas fa-external-link-alt text-xs opacity-50 group-hover/github:opacity-100 transition-opacity"></i>
+                    </a>
                 </div>
             `;
             modal.classList.remove('hidden');
@@ -677,59 +695,61 @@ document.addEventListener('DOMContentLoaded', () => {
     let downloadCount = 0;
 
     const initUtils = () => {
-        const downloadBtn = document.getElementById('download-cv');
+        const downloadBtns = document.querySelectorAll('.download-cv');
         const backToTopBtn = document.getElementById('back-to-top');
 
-        downloadBtn?.addEventListener('click', (e) => {
-            e.preventDefault();
+        downloadBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
 
-            const text = downloadBtn.querySelector('.btn-text');
-            const icon = downloadBtn.querySelector('.btn-icon');
-            const loader = downloadBtn.querySelector('.loader-icon');
-            const success = downloadBtn.querySelector('.success-icon');
+                const text = btn.querySelector('.btn-text');
+                const icon = btn.querySelector('.btn-icon');
+                const loader = btn.querySelector('.loader-icon');
+                const success = btn.querySelector('.success-icon');
 
-            // 1. Preparing State
-            text.textContent = "Preparing PDF...";
-            icon.classList.add('hidden');
-            loader.classList.remove('hidden');
-            downloadBtn.classList.add('pointer-events-none');
+                // 1. Preparing State
+                if (text) text.textContent = "Preparing PDF...";
+                if (icon) icon.classList.add('hidden');
+                if (loader) loader.classList.remove('hidden');
+                btn.classList.add('pointer-events-none');
 
-            setTimeout(() => {
-                // 2. Trigger Download
-                const link = document.createElement('a');
-                link.href = 'assets/Aftab Ur Rehman (Resume).pdf';
-                link.download = 'Aftab Ur Rehman (Resume).pdf';
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-
-                // 3. Celebrate (Confetti)
-                if (typeof confetti !== 'undefined') {
-                    confetti({
-                        particleCount: 150,
-                        spread: 70,
-                        origin: { y: 0.6 },
-                        colors: ['#10b981', '#059669', '#34d399']
-                    });
-                }
-
-                // 4. Success State
-                loader.classList.add('hidden');
-                success.classList.remove('hidden');
-                text.textContent = "Resume Downloaded!";
-
-                // 5. Tracking
-                downloadCount++;
-                console.log(`[Analytics] Resume Downloaded - Total: ${downloadCount}`);
-
-                // 6. Reset
                 setTimeout(() => {
-                    success.classList.add('hidden');
-                    icon.classList.remove('hidden');
-                    text.textContent = "Download CV";
-                    downloadBtn.classList.remove('pointer-events-none');
-                }, 3000);
-            }, 1000);
+                    // 2. Trigger Download
+                    const link = document.createElement('a');
+                    link.href = 'assets/Aftab Ur Rehman (Resume).pdf';
+                    link.download = 'Aftab Ur Rehman (Resume).pdf';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+
+                    // 3. Celebrate (Confetti)
+                    if (typeof confetti !== 'undefined') {
+                        confetti({
+                            particleCount: 150,
+                            spread: 70,
+                            origin: { y: 0.6 },
+                            colors: ['#10b981', '#059669', '#34d399']
+                        });
+                    }
+
+                    // 4. Success State
+                    if (loader) loader.classList.add('hidden');
+                    if (success) success.classList.remove('hidden');
+                    if (text) text.textContent = "Resume Downloaded!";
+
+                    // 5. Tracking
+                    downloadCount++;
+                    console.log(`[Analytics] Resume Downloaded - Total: ${downloadCount}`);
+
+                    // 6. Reset
+                    setTimeout(() => {
+                        if (success) success.classList.add('hidden');
+                        if (icon) icon.classList.remove('hidden');
+                        if (text) text.textContent = "Download CV";
+                        btn.classList.remove('pointer-events-none');
+                    }, 3000);
+                }, 1000);
+            });
         });
 
         backToTopBtn?.addEventListener('click', () => {
