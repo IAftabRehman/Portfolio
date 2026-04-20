@@ -31,6 +31,47 @@
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
 
+    <!-- ================================================================ -->
+    <!-- Meta Pixel (Facebook / Instagram Analytics)                       -->
+    <!-- Pixel ID: 1672231337353186                                        -->
+    <!-- Privacy: This pixel collects anonymous interaction data.         -->
+    <!-- Users can opt-out via browser Privacy Settings or Ad Preferences. -->
+    <!-- Deferred load pattern used to avoid blocking the main thread.    -->
+    <!-- ================================================================ -->
+    <script>
+        // Non-blocking Meta Pixel initialization (deferred via idle callback)
+        (function () {
+            function loadMetaPixel() {
+                !function (f, b, e, v, n, t, s) {
+                    if (f.fbq) return;
+                    n = f.fbq = function () {
+                        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+                    };
+                    if (!f._fbq) f._fbq = n;
+                    n.push = n;
+                    n.loaded = !0;
+                    n.version = '2.0';
+                    n.queue = [];
+                    t = b.createElement(e);
+                    t.async = !0;
+                    t.src = v;
+                    s = b.getElementsByTagName(e)[0];
+                    s.parentNode.insertBefore(t, s);
+                }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+                fbq('init', '1672231337353186');
+                fbq('track', 'PageView');
+            }
+
+            // Use requestIdleCallback to defer until browser is idle
+            // Falls back to setTimeout for browsers that don't support it
+            if ('requestIdleCallback' in window) {
+                requestIdleCallback(loadMetaPixel, { timeout: 3000 });
+            } else {
+                setTimeout(loadMetaPixel, 2500);
+            }
+        })();
+    </script>
+
     <!-- Tailwind CSS (CDN) -->
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -1097,6 +1138,12 @@
     <script>
         AOS.init({ duration: 1000, once: true, easing: 'ease-in-out' });
     </script>
+
+    <!-- Meta Pixel NoScript Fallback (for browsers with JS disabled) -->
+    <noscript>
+        <img height="1" width="1" style="display:none"
+            src="https://www.facebook.com/tr?id=1672231337353186&ev=PageView&noscript=1" alt="" />
+    </noscript>
 </body>
 
 </html>

@@ -648,6 +648,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 .match(/^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/);
         };
 
+        // Meta Pixel: Track ContactFormInitiated on first keystroke (once per session)
+        let contactEventFired = false;
+        contactForm.querySelectorAll('input, textarea').forEach(field => {
+            field.addEventListener('input', () => {
+                if (!contactEventFired && typeof fbq === 'function') {
+                    fbq('trackCustom', 'ContactFormInitiated');
+                    contactEventFired = true;
+                    console.log('%c[Meta Pixel] ContactFormInitiated fired', 'color: #10b981; font-weight: bold;');
+                }
+            }, { once: false });
+        });
+
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
 
@@ -721,6 +733,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     document.body.appendChild(link);
                     link.click();
                     document.body.removeChild(link);
+
+                    // Meta Pixel: Track ResumeDownloaded
+                    if (typeof fbq === 'function') {
+                        fbq('trackCustom', 'ResumeDownloaded');
+                        console.log('%c[Meta Pixel] ResumeDownloaded fired', 'color: #10b981; font-weight: bold;');
+                    }
 
                     // 3. Celebrate (Confetti)
                     if (typeof confetti !== 'undefined') {
